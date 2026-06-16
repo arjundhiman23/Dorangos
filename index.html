@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DORANGOS — Comedy, Pottery & More · Bandra West, Mumbai</title>
+  <meta name="description" content="Bandra's best-kept secret. Comedy nights, pottery dates, escape rooms, open mics, and more. Book on WhatsApp or BookMyShow.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: #080808; color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+    /* ---------- Typography ---------- */
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(4.5rem, 14vw, 11rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.88;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 100%, rgba(245, 158, 11, 0.13) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 25% at 50% 105%, rgba(245, 158, 11, 0.07) 0%, transparent 60%),
+        #080808;
+    }
+
+    .dot-grid {
+      background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .spotlight-cone {
+      background: conic-gradient(from -18deg at 50% 102%, transparent 0deg, rgba(245,158,11,0.055) 36deg, transparent 72deg);
+    }
+
+    .glow-amber { text-shadow: 0 0 80px rgba(245,166,35,0.5), 0 0 180px rgba(245,166,35,0.18); }
+
+    /* ---------- Nav ---------- */
+    .nav-glass {
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      background: rgba(8,8,8,0.82);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* ---------- Tag pill ---------- */
+    .pill {
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 100px;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ---------- Cards ---------- */
+    .exp-card {
+      background: #0d0d0d;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .exp-card:hover { transform: translateY(-5px); }
+
+    .review-card {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    /* ---------- Divider ---------- */
+    .hr { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent); }
+
+    /* ---------- Buttons ---------- */
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #25D366;
+      color: #fff; font-weight: 600;
+      padding: 14px 28px; border-radius: 100px;
+      text-decoration: none; font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+    .btn-wa:hover { background: #1ebe5d; transform: translateY(-2px); box-shadow: 0 12px 36px rgba(37,211,102,0.28); }
+
+    .btn-bms {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #E84042, #C82020);
+      color: #fff; font-weight: 600;
+      padding: 14px 28px; border-radius: 100px;
+      text-decoration: none; font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+    .btn-bms:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(232,64,66,0.28); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.75); font-weight: 500;
+      padding: 12px 24px; border-radius: 100px;
+      text-decoration: none; font-size: 0.88rem;
+      transition: all 0.25s ease;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.35); color: #fff; }
+
+    /* ---------- Gallery ---------- */
+    .gallery-grid {
+      columns: 3;
+      column-gap: 8px;
+    }
+    @media (max-width: 768px) { .gallery-grid { columns: 2; } }
+    @media (max-width: 480px) { .gallery-grid { columns: 1; } }
+
+    .gal-item {
+      break-inside: avoid;
+      margin-bottom: 8px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gal-item img {
+      width: 100%; display: block;
+      transition: transform 0.4s ease;
+    }
+    .gal-item:hover img { transform: scale(1.06); }
+    .gal-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .gal-item:hover .gal-overlay { opacity: 1; }
+
+    /* ---------- Scroll indicator ---------- */
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+    .scroll-arrow { animation: scrollBounce 2s ease infinite; }
+
+    /* ---------- Fade-up animation ---------- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.9s ease forwards; }
+    .d1 { animation-delay: 0.1s; opacity: 0; }
+    .d2 { animation-delay: 0.25s; opacity: 0; }
+    .d3 { animation-delay: 0.4s; opacity: 0; }
+    .d4 { animation-delay: 0.55s; opacity: 0; }
+    .d5 { animation-delay: 0.7s; opacity: 0; }
+
+    /* ---------- Mobile nav ---------- */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: flex; }
+
+    /* ---------- Scrollbar ---------- */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: #080808; }
+    ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
+
+    /* ---------- Stars ---------- */
+    .stars { color: #F59E0B; }
+
+    /* ---------- Booking hero strip ---------- */
+    .booking-strip {
+      background: linear-gradient(135deg, #110a00 0%, #0d0d0d 100%);
+      border: 1px solid rgba(245,158,11,0.18);
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .booking-strip::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 110%, rgba(245,158,11,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav class="fixed top-0 left-0 right-0 z-50 nav-glass">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-4 flex items-center justify-between">
+
+    <a href="#" class="font-display font-bold text-xl tracking-tight text-white">DORANGOS</a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-7 text-sm" style="color:rgba(255,255,255,0.5)">
+      <a href="#experiences" class="hover:text-white transition-colors">Experiences</a>
+      <a href="#events"      class="hover:text-white transition-colors">Events</a>
+      <a href="#gallery"     class="hover:text-white transition-colors">Gallery</a>
+      <a href="#reviews"     class="hover:text-white transition-colors">Reviews</a>
+      <a href="#find-us"     class="hover:text-white transition-colors">Find Us</a>
+    </div>
+
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Dorangos!%20I'd%20like%20to%20book%20an%20experience."
+       target="_blank" rel="noopener" class="btn-wa" style="padding:10px 20px; font-size:0.85rem;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Book Now
+    </a>
+
+    <!-- Mobile hamburger -->
+    <button id="hamburger" class="md:hidden p-2" onclick="toggleMenu()" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="flex-col px-6 pb-5 gap-4 text-sm border-t border-white/5">
+    <a href="#experiences" onclick="toggleMenu()" class="block py-2 text-white/60 hover:text-white">Experiences</a>
+    <a href="#events"      onclick="toggleMenu()" class="block py-2 text-white/60 hover:text-white">Events</a>
+    <a href="#gallery"     onclick="toggleMenu()" class="block py-2 text-white/60 hover:text-white">Gallery</a>
+    <a href="#reviews"     onclick="toggleMenu()" class="block py-2 text-white/60 hover:text-white">Reviews</a>
+    <a href="#find-us"     onclick="toggleMenu()" class="block py-2 text-white/60 hover:text-white">Find Us</a>
+  </div>
+</nav>
+
+
+<!-- ===================== HERO ===================== -->
+<section class="hero-bg min-h-screen flex flex-col items-center justify-center text-center relative overflow-hidden px-5 pt-24 pb-16">
+
+  <!-- Dot grid texture -->
+  <div class="dot-grid absolute inset-0 pointer-events-none"></div>
+
+  <!-- Spotlight cone from bottom -->
+  <div class="spotlight-cone absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[65vh] pointer-events-none"></div>
+
+  <!-- Floating ambient orbs -->
+  <div class="absolute top-1/4 left-1/4 w-64 h-64 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(245,158,11,0.06), transparent 70%); filter:blur(40px);"></div>
+  <div class="absolute top-1/3 right-1/4 w-48 h-48 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(255,100,100,0.04), transparent 70%); filter:blur(40px);"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto w-full">
+
+    <div class="pill fade-up d1 mb-8">Bandra West · Mumbai</div>
+
+    <h1 class="hero-title text-white mb-3 fade-up d2">
+      DORAN<span class="glow-amber" style="color:#F5A623;">GOS</span>
+    </h1>
+
+    <p class="fade-up d3 mt-6 mb-10 text-base md:text-lg max-w-lg mx-auto leading-relaxed" style="color:rgba(255,255,255,0.45)">
+      Comedy nights. Pottery dates. Escape rooms. Open mics.<br>
+      One venue, every kind of good time.
+    </p>
+
+    <div class="fade-up d4 flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+      <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Dorangos!%20I'd%20like%20to%20book%20an%20experience."
+         target="_blank" rel="noopener" class="btn-wa">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Book on WhatsApp
+      </a>
+      <a href="https://in.bookmyshow.com/explore/c/venues/dorangos-hall-2-bandra/doha"
+         target="_blank" rel="noopener" class="btn-bms">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Browse Events
+      </a>
+    </div>
+
+    <!-- Stats row -->
+    <div class="fade-up d5 flex items-center justify-center gap-8 md:gap-14">
+      <div class="text-center">
+        <div class="font-display font-bold text-2xl md:text-3xl text-white">4.7<span class="stars">★</span></div>
+        <div class="text-xs mt-1" style="color:rgba(255,255,255,0.35)">4,483 reviews</div>
+      </div>
+      <div style="width:1px; height:36px; background:rgba(255,255,255,0.1)"></div>
+      <div class="text-center">
+        <div class="font-display font-bold text-2xl md:text-3xl text-white">5+</div>
+        <div class="text-xs mt-1" style="color:rgba(255,255,255,0.35)">Experiences</div>
+      </div>
+      <div style="width:1px; height:36px; background:rgba(255,255,255,0.1)"></div>
+      <div class="text-center">
+        <div class="font-display font-bold text-2xl md:text-3xl text-white">2</div>
+        <div class="text-xs mt-1" style="color:rgba(255,255,255,0.35)">Halls</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 scroll-arrow" style="color:rgba(255,255,255,0.18); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; font-family:'Space Grotesk',sans-serif;">
+    <span>scroll</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+
+<!-- ===================== EXPERIENCES ===================== -->
+<section id="experiences" class="py-24 px-5 md:px-8">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="mb-14">
+      <div class="pill mb-5">What We Do</div>
+      <h2 class="section-title text-white">Pick your <span style="color:rgba(255,255,255,0.25)">adventure.</span></h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <!-- Comedy -->
+      <div class="exp-card" style="border-color:rgba(255,230,0,0.12);">
+        <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 80% 0%, rgba(255,230,0,0.05) 0%, transparent 55%);"></div>
+        <div class="relative">
+          <span style="font-size:2.8rem; line-height:1;">🎤</span>
+          <div class="pill mt-5 mb-3" style="color:#FFE600; border-color:rgba(255,230,0,0.25);">Stand-up Comedy</div>
+          <h3 class="font-display font-bold text-xl text-white mt-2 mb-3">Laugh Out Loud Nights</h3>
+          <p class="text-sm leading-relaxed mb-6" style="color:rgba(255,255,255,0.45)">
+            Intimate shows with Mumbai's sharpest performers. Small crowd — every joke lands harder. Starting at ₹199.
+          </p>
+          <a href="https://in.bookmyshow.com/explore/c/venues/dorangos-hall-2-bandra/doha" target="_blank" rel="noopener"
+             class="text-sm font-semibold hover:opacity-80 transition-opacity" style="color:#FFE600;">
+            Book a Show →
+          </a>
+        </div>
+      </div>
+
+      <!-- Pottery -->
+      <div class="exp-card" style="border-color:rgba(196,113,74,0.18);">
+        <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 80% 0%, rgba(196,113,74,0.07) 0%, transparent 55%);"></div>
+        <div class="relative">
+          <span style="font-size:2.8rem; line-height:1;">🏺</span>
+          <div class="pill mt-5 mb-3" style="color:#E07B54; border-color:rgba(196,113,74,0.3);">Pottery</div>
+          <h3 class="font-display font-bold text-xl text-white mt-2 mb-3">Clay & Creative Chaos</h3>
+          <p class="text-sm leading-relaxed mb-6" style="color:rgba(255,255,255,0.45)">
+            Hands in clay, mind at peace. Perfect date night, friend outing, or solo session. Take home everything you make. From ₹500.
+          </p>
+          <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Dorangos!%20I'd%20like%20to%20book%20a%20pottery%20session." target="_blank" rel="noopener"
+             class="text-sm font-semibold hover:opacity-80 transition-opacity" style="color:#E07B54;">
+            Book a Session →
+          </a>
+        </div>
+      </div>
+
+      <!-- Escape Room -->
+      <div class="exp-card" style="border-color:rgba(0,229,204,0.12);">
+        <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 80% 0%, rgba(0,229,204,0.05) 0%, transparent 55%);"></div>
+        <div class="relative">
+          <span style="font-size:2.8rem; line-height:1;">🔐</span>
+          <div class="pill mt-5 mb-3" style="color:#00D4B4; border-color:rgba(0,229,204,0.25);">Mystery Room</div>
+          <h3 class="font-display font-bold text-xl text-white mt-2 mb-3">Can You Escape in Time?</h3>
+          <p class="text-sm leading-relaxed mb-6" style="color:rgba(255,255,255,0.45)">
+            60 minutes. A locked room. Puzzles, clues, and that rush when you crack it. Expertly hosted — you'll want to do it again.
+          </p>
+          <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Dorangos!%20I'd%20like%20to%20book%20the%20Mystery%20Room." target="_blank" rel="noopener"
+             class="text-sm font-semibold hover:opacity-80 transition-opacity" style="color:#00D4B4;">
+            Book the Room →
+          </a>
+        </div>
+      </div>
+
+      <!-- Workshops & Open Mic -->
+      <div class="exp-card" style="border-color:rgba(179,136,255,0.12);">
+        <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 80% 0%, rgba(179,136,255,0.05) 0%, transparent 55%);"></div>
+        <div class="relative">
+          <span style="font-size:2.8rem; line-height:1;">🎨</span>
+          <div class="pill mt-5 mb-3" style="color:#B388FF; border-color:rgba(179,136,255,0.25);">Open Mic & Workshops</div>
+          <h3 class="font-display font-bold text-xl text-white mt-2 mb-3">More Ways to Play</h3>
+          <p class="text-sm leading-relaxed mb-6" style="color:rgba(255,255,255,0.45)">
+            Open mics, tote bag painting, dark-senses food tastings, salsa — the programme keeps growing. DM or WhatsApp to see what's on.
+          </p>
+          <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20What%20workshops%20and%20open%20mics%20are%20coming%20up%20at%20Dorangos?" target="_blank" rel="noopener"
+             class="text-sm font-semibold hover:opacity-80 transition-opacity" style="color:#B388FF;">
+            Ask What's On →
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<div class="hr mx-5 md:mx-8"></div>
+
+
+<!-- ===================== EVENTS ===================== -->
+<section id="events" class="py-24 px-5 md:px-8">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+      <div>
+        <div class="pill mb-5">Live on BookMyShow</div>
+        <h2 class="section-title text-white">Upcoming <span style="color:rgba(255,255,255,0.25)">shows.</span></h2>
+      </div>
+      <a href="https://in.bookmyshow.com/explore/c/venues/dorangos-hall-2-bandra/doha"
+         target="_blank" rel="noopener" class="btn-bms" style="align-self:flex-start; white-space:nowrap;">
+        View All on BookMyShow →
+      </a>
+    </div>
+
+    <div class="booking-strip p-10 md:p-16 text-center">
+      <div class="relative z-10">
+        <div style="font-size:3rem; margin-bottom:1rem;">🎟</div>
+        <h3 class="font-display font-bold text-white mb-4" style="font-size:clamp(1.6rem,4vw,2.6rem); letter-spacing:-0.02em;">
+          New shows every single week.
+        </h3>
+        <p class="mb-8 max-w-lg mx-auto text-sm leading-relaxed" style="color:rgba(255,255,255,0.45)">
+          Check BookMyShow for the full calendar across both halls, or message us directly — we'll find you the perfect spot.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="https://in.bookmyshow.com/explore/c/venues/dorangos-hall-2-bandra/doha"
+             target="_blank" rel="noopener" class="btn-bms">Browse BookMyShow</a>
+          <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Dorangos!%20What%20shows%20are%20coming%20up%20this%20week?"
+             target="_blank" rel="noopener" class="btn-wa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Ask on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<div class="hr mx-5 md:mx-8"></div>
+
+
+<!-- ===================== GALLERY ===================== -->
+<section id="gallery" class="py-24 px-5 md:px-8">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="mb-14">
+      <div class="pill mb-5">@dorangos_comedy_events</div>
+      <h2 class="section-title text-white">The vibe, <span style="color:rgba(255,255,255,0.25)">in pictures.</span></h2>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- JS populated -->
+    </div>
+
+    <div class="text-center mt-10">
+      <a href="https://www.instagram.com/dorangos_comedy_events/" target="_blank" rel="noopener" class="btn-outline">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Follow on Instagram
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<div class="hr mx-5 md:mx-8"></div>
+
+
+<!-- ===================== REVIEWS ===================== -->
+<section id="reviews" class="py-24 px-5 md:px-8">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="mb-14">
+      <div class="pill mb-5">4.7 ★ on Google · 4,483 reviews</div>
+      <h2 class="section-title text-white">People <span style="color:rgba(255,255,255,0.25)">love it here.</span></h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      <div class="review-card">
+        <div class="stars text-sm mb-3">★★★★★</div>
+        <p class="text-sm leading-relaxed mb-4" style="color:rgba(255,255,255,0.65)">
+          "Budget-friendly and so much fun. We booked two pottery slots — one hour for two people — and the staff were so patient. A very relaxed and enjoyable experience."
+        </p>
+        <div class="text-xs" style="color:rgba(255,255,255,0.3)">Komal Shastri · Local Guide</div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars text-sm mb-3">★★★★★</div>
+        <p class="text-sm leading-relaxed mb-4" style="color:rgba(255,255,255,0.65)">
+          "My wife and I did the Mystery Room and finished in 49 minutes! Not over complicated but loads of fun. Yasin made the whole thing — huge thanks to him."
+        </p>
+        <div class="text-xs" style="color:rgba(255,255,255,0.3)">Anuj Kumbhat · Local Guide</div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars text-sm mb-3">★★★★★</div>
+        <p class="text-sm leading-relaxed mb-4" style="color:rgba(255,255,255,0.65)">
+          "Went for stand-up comedy and it was amazing. The vibe, the arrangements, and the team were super welcoming. Small crowd made it feel very special."
+        </p>
+        <div class="text-xs" style="color:rgba(255,255,255,0.3)">ray · Google Review</div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars text-sm mb-3">★★★★★</div>
+        <p class="text-sm leading-relaxed mb-4" style="color:rgba(255,255,255,0.65)">
+          "The pottery session was exceptional. Monu and Yasin were so supportive. The perfect date spot — and it honestly felt very therapeutic too."
+        </p>
+        <div class="text-xs" style="color:rgba(255,255,255,0.3)">Vinita Tandel · Google Review</div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars text-sm mb-3">★★★★★</div>
+        <p class="text-sm leading-relaxed mb-4" style="color:rgba(255,255,255,0.65)">
+          "Best place to surprise my mum for Mother's Day! Everything was so well planned and at a very reasonable price. Truly grateful and will definitely be back."
+        </p>
+        <div class="text-xs" style="color:rgba(255,255,255,0.3)">Jason Vaz · Google Review</div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars text-sm mb-3">★★★★★</div>
+        <p class="text-sm leading-relaxed mb-4" style="color:rgba(255,255,255,0.65)">
+          "Tote bag painting bachelorette workshop — it felt like being back to school in the best way. They even let us extend by an hour. Really great experience!"
+        </p>
+        <div class="text-xs" style="color:rgba(255,255,255,0.3)">Pratiksha Shetty · Google Review</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<div class="hr mx-5 md:mx-8"></div>
+
+
+<!-- ===================== FIND US ===================== -->
+<section id="find-us" class="py-24 px-5 md:px-8">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+
+      <div>
+        <div class="pill mb-6">Find Us</div>
+        <h2 class="section-title text-white mb-8">Hidden gem,<br><span style="color:rgba(255,255,255,0.25)">worth finding.</span></h2>
+
+        <div class="space-y-5 mb-10">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full border flex items-center justify-center flex-shrink-0 mt-0.5" style="border-color:rgba(255,255,255,0.1);">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="text-white font-medium text-sm mb-1">Address</div>
+              <div class="text-sm leading-relaxed" style="color:rgba(255,255,255,0.45)">
+                Side of Learners School, Bandra West<br>Mumbai, Maharashtra 400050
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full border flex items-center justify-center flex-shrink-0 mt-0.5" style="border-color:rgba(255,255,255,0.1);">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="rgba(255,255,255,0.5)"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </div>
+            <div>
+              <div class="text-white font-medium text-sm mb-1">Instagram</div>
+              <a href="https://www.instagram.com/dorangos_comedy_events/" target="_blank" rel="noopener"
+                 class="text-sm hover:text-white transition-colors" style="color:rgba(255,255,255,0.45);">
+                @dorangos_comedy_events
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full border flex items-center justify-center flex-shrink-0 mt-0.5" style="border-color:rgba(255,255,255,0.1);">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="rgba(37,211,102,0.7)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+            <div>
+              <div class="text-white font-medium text-sm mb-1">WhatsApp Bookings</div>
+              <div class="text-sm" style="color:rgba(255,255,255,0.45)">Message us to reserve any experience</div>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Dorangos!%20I'd%20like%20to%20make%20a%20booking."
+           target="_blank" rel="noopener" class="btn-wa">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp to Book
+        </a>
+      </div>
+
+      <!-- Map -->
+      <div class="rounded-2xl overflow-hidden border" style="height:360px; border-color:rgba(255,255,255,0.08);">
+        <iframe
+          src="https://maps.google.com/maps?q=Dorangos+Bandra+West+Mumbai&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          width="100%" height="100%" style="border:0; filter:invert(0.85) hue-rotate(180deg) saturate(0.4);"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== FOOTER ===================== -->
+<footer style="border-top:1px solid rgba(255,255,255,0.05);" class="py-10 px-5 md:px-8">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
+
+    <div>
+      <div class="font-display font-bold text-lg text-white mb-0.5">DORANGOS</div>
+      <div class="text-xs" style="color:rgba(255,255,255,0.3)">Bandra West, Mumbai 400050</div>
+    </div>
+
+    <div class="flex items-center gap-6 text-sm" style="color:rgba(255,255,255,0.3)">
+      <a href="https://www.instagram.com/dorangos_comedy_events/" target="_blank" rel="noopener" class="hover:text-white transition-colors">Instagram</a>
+      <a href="https://in.bookmyshow.com/explore/c/venues/dorangos-hall-2-bandra/doha" target="_blank" rel="noopener" class="hover:text-white transition-colors">BookMyShow</a>
+      <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" class="hover:text-white transition-colors">WhatsApp</a>
+    </div>
+
+    <div class="text-xs" style="color:rgba(255,255,255,0.2)">© 2025 Dorangos. All rights reserved.</div>
+  </div>
+</footer>
+
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+  // Mobile nav toggle
+  function toggleMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+
+  // Instagram posts — styled poster cards (CDN hotlinking blocked; cards link to real posts)
+  const galleryPosts = [
+    { href: "https://www.instagram.com/p/DZk0EmMI93w/", emoji: "🏺", caption: "Turns out the best kind of therapy comes with clay covered hands and good company", tag: "Pottery", color: "#C4714A", bg: "linear-gradient(135deg,#1a0c07,#2d1408)" },
+    { href: "https://www.instagram.com/p/DYuT4FIjEkR/", emoji: "🤌", caption: "Crafted with muddy hands & happy hearts ✨", tag: "Pottery", color: "#E07B54", bg: "linear-gradient(135deg,#1c0e08,#341808)" },
+    { href: "https://www.instagram.com/p/DZiLGWxtzAF/", emoji: "🧿", caption: "Big fan of small things that shut my overthinking brain off", tag: "Vibes", color: "#B388FF", bg: "linear-gradient(135deg,#0f0a1c,#1a1030)" },
+    { href: "https://www.instagram.com/p/DZNpcLbS1cB/", emoji: "🎤", caption: "Bombay, we are back with another banger! See you there", tag: "Comedy", color: "#FFE600", bg: "linear-gradient(135deg,#141200,#201a00)" },
+    { href: "https://www.instagram.com/p/DYmVelqtCox/", emoji: "🤍", caption: "Made a little heart in Mumbai & left a piece of myself in clay", tag: "Pottery", color: "#C4714A", bg: "linear-gradient(135deg,#120a06,#221208)" },
+    { href: "https://www.instagram.com/p/DY7DITEOVcd/", emoji: "👀", caption: "If your bestie still hasn't taken you on a pottery date… this is your sign", tag: "Pottery", color: "#E07B54", bg: "linear-gradient(135deg,#1a0c07,#2a1208)" },
+    { href: "https://www.instagram.com/p/DZPWeUxNbVu/", emoji: "✨", caption: "Isn't it? What an amazing experience at Dorangos", tag: "Vibes", color: "#00D4B4", bg: "linear-gradient(135deg,#001a16,#002a22)" },
+    { href: "https://www.instagram.com/p/DYmuwOdzuUL/", emoji: "🎨", caption: "Share this with your partner — this date idea is too cute not to try", tag: "Pottery", color: "#E07B54", bg: "linear-gradient(135deg,#1a0c07,#2d1408)" },
+    { href: "https://www.instagram.com/p/DZH67b7NwjR/", emoji: "🫶", caption: "If you're out of date ideas, this is it. The best night in Bandra", tag: "Pottery", color: "#FF8FAB", bg: "linear-gradient(135deg,#1a0811,#2a0a18)" },
+    { href: "https://www.instagram.com/p/DZJpKgSMFAL/", emoji: "🎭", caption: "Here is a tiny poem 'SLEEP' — performed live at Dorangos, Bandra", tag: "Open Mic", color: "#B388FF", bg: "linear-gradient(135deg,#0f0a1c,#1a1030)" },
+    { href: "https://www.instagram.com/p/DY7sQqTo-6l/", emoji: "🖌️", caption: "Pottery & Painting – The Ultimate Duo Experience. Create. Paint. Take Home.", tag: "Workshop", color: "#00D4B4", bg: "linear-gradient(135deg,#001a16,#002a22)" },
+    { href: "https://www.instagram.com/p/DZRoSJbC70k/", emoji: "🏟️", caption: "Presenting Dorangos — a space where every experience is unforgettable", tag: "Venue", color: "#FFE600", bg: "linear-gradient(135deg,#141200,#201a00)" },
+  ];
+
+  // Render gallery as styled poster cards
+  const grid = document.getElementById('gallery-grid');
+  galleryPosts.forEach(post => {
+    const el = document.createElement('div');
+    el.className = 'gal-item';
+    el.style.cssText = `background:${post.bg}; border:1px solid rgba(255,255,255,0.07); min-height:160px;`;
+    el.innerHTML = `
+      <a href="${post.href}" target="_blank" rel="noopener"
+         style="display:block; padding:1.25rem; text-decoration:none; min-height:160px; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <span style="font-size:1.8rem; line-height:1; display:block; margin-bottom:0.6rem;">${post.emoji}</span>
+          <p style="font-size:0.78rem; line-height:1.45; color:rgba(255,255,255,0.7); font-family:'Inter',sans-serif; margin:0;">${post.caption}</p>
+        </div>
+        <div style="margin-top:0.85rem; display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:0.62rem; font-family:'Space Grotesk',sans-serif; letter-spacing:0.1em; text-transform:uppercase; color:${post.color}; font-weight:600;">${post.tag}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="${post.color}" opacity="0.8"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </div>
+      </a>`;
+    grid.appendChild(el);
+  });
+</script>
+
+</body>
+</html>
